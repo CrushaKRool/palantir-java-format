@@ -14,12 +14,12 @@
 
 plugins {
     id 'java-library'
-    id 'dev.equo.p2deps' version '1.7.3'
+    id 'dev.equo.p2deps' version '1.7.8'
 }
 
 p2deps {
     into 'compileOnly', {
-        p2repo 'https://download.eclipse.org/releases/2020-09/202009161000/'
+        p2repo 'https://download.eclipse.org/releases/2026-06/202606101000/'
 
         install 'org.eclipse.jdt.core'
     }

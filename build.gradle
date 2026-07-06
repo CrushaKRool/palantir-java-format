@@ -39,6 +39,22 @@ apply plugin: 'com.palantir.baseline-java-versions'
 apply plugin: 'com.palantir.consistent-versions'
 apply plugin: 'com.palantir.baseline-java-versions'
 
+javaVersions {
+    libraryTarget = 17
+    runtime = 21
+}
+
+jdks {
+    daemonTarget = 21
+
+    jdk(23) {
+        distribution = 'graalvm-ce'
+        jdkVersion = '23.0.1'
+    }
+
+    jdkMajorVersionsToUse().add(JavaLanguageVersion.of("23"))
+}
+
 version System.env.CIRCLE_TAG ?: gitVersion()
 
 allprojects {
@@ -71,20 +87,4 @@ subprojects {
     tasks.withType(Test).configureEach {
         systemProperty 'recreate', System.getProperty('recreate', 'false')
     }
-}
-
-javaVersions {
-    libraryTarget = 17
-    runtime = 21
-}
-
-jdks {
-    daemonTarget = 21
-
-    jdk(23) {
-        distribution = 'graalvm-ce'
-        jdkVersion = '23.0.1'
-    }
-
-    jdkMajorVersionsToUse().add(JavaLanguageVersion.of("23"))
 }
